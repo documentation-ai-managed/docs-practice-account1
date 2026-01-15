@@ -1,0 +1,146 @@
+---
+title: Managing Privacy Settings
+description: Learn how to control your data usage, adjust privacy preferences, and understand how your settings impact content and ads.
+---
+
+## Overview
+
+Practice Account1, powered by Gemini, gives you full control over your privacy settings. You can manage how your data is used for personalized content and ads directly from the dashboard. These settings apply across web, mobile, and API interactions.
+
+<Columns cols={3}>
+  <Card title="Access Controls" icon="shield" href="#accessing-privacy-controls">
+    Navigate to your privacy dashboard in seconds.
+  </Card>
+  <Card title="Customize Sharing" icon="settings" href="#customizing-data-sharing">
+    Fine-tune data sharing preferences.
+  </Card>
+  <Card title="Opt Out" icon="x-circle" href="#opting-out">
+    Disable personalization completely.
+  </Card>
+</Columns>
+
+<Callout kind="info">
+  Changes to privacy settings take effect immediately and sync across all devices linked to your account.
+</Callout>
+
+## Accessing Privacy Controls
+
+Follow these steps to reach your privacy settings.
+
+<Steps>
+  <Step title="Log In" icon="log-in">
+    Visit `https://dashboard.example.com` and sign in with your credentials.
+  </Step>
+  <Step title="Navigate to Settings" icon="settings">
+    Click your profile icon in the top-right corner, then select **Privacy & Data**.
+  </Step>
+  <Step title="View Controls" icon="eye">
+    Review current settings under the **Data Usage** tab.
+  </Step>
+</Steps>
+
+## Customizing Data Sharing
+
+Tailor how Practice Account1 uses your cookies and user data. Use the tabs below for platform-specific instructions.
+
+<Tabs>
+  <Tab title="Web Dashboard" icon="globe">
+    In the dashboard, toggle options like **Share Analytics Data** and **Enable Personalized Ads**.
+
+    <Image
+      src="https://via.placeholder.com/800x400/4285f4/fbfbfb?text=Privacy+Dashboard"
+      alt="Privacy settings dashboard screenshot"
+      width="800"
+      height="400"
+    />
+  </Tab>
+  <Tab title="Mobile App" icon="smartphone">
+    Open the app, go to **Account > Privacy**, and adjust sliders for data sharing levels.
+  </Tab>
+  <Tab title="API Configuration" icon="code">
+    Update via API to set preferences programmatically.
+
+    <CodeGroup tabs="JavaScript,Python">
+      ````javascript
+      const response = await fetch('https://api.example.com/v1/privacy/settings', {
+        method: 'PATCH',
+        headers: { 'Authorization': 'Bearer YOUR_TOKEN', 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          shareAnalytics: false,
+          personalizedAds: true
+        })
+      });
+      ````
+
+      ````python
+      import requests
+      response = requests.patch(
+        'https://api.example.com/v1/privacy/settings',
+        headers={'Authorization': 'Bearer YOUR_TOKEN', 'Content-Type': 'application/json'},
+        json={'shareAnalytics': False, 'personalizedAds': True}
+      )
+      ````
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+<ParamField path="privacy.settings.shareAnalytics" param-type="boolean" required="false">
+  Controls whether analytics data is shared for improvements.
+</ParamField>
+
+<ParamField path="privacy.settings.personalizedAds" param-type="boolean" required="false">
+  Enables ads based on your activity.
+</ParamField>
+
+## Opting Out of Personalization
+
+To stop all personalized content and ads, opt out completely.
+
+<Callout kind="alert">
+  Opting out resets personalization but retains essential cookies for service functionality.
+</Callout>
+
+<Steps>
+  <Step title="Select Opt-Out" icon="x">
+    In privacy settings, find **Personalization** section.
+  </Step>
+  <Step title="Confirm Action" icon="check-circle">
+    Toggle **Disable All Personalization** and confirm.
+  </Step>
+  <Step title="Verify" icon="search">
+    Check the status indicator turns red, showing opt-out active.
+  </Step>
+</Steps>
+
+## Reviewing and Updating Settings
+
+Regularly review your settings to ensure they match your preferences.
+
+| Setting | Description | Impact |
+|---------|-------------|--------|
+| Data Sharing | Controls cookie usage | Affects content recommendations |
+| Ad Personalization | Uses activity data | Tailors ads or makes them generic |
+| Analytics Opt-In | Shares usage stats | Improves service without identifying you |
+
+<Expandable title="Advanced Review via API" default-open="false">
+  Fetch your current settings:
+
+  ````bash
+  curl -H "Authorization: Bearer YOUR_TOKEN" \
+       https://api.example.com/v1/privacy/settings
+  ````
+
+  Response example:
+
+  ```json
+  {
+    "shareAnalytics": false,
+    "personalizedAds": true,
+    "dataRetention": "30_days"
+  }
+  ```
+</Expandable>
+
+<Callout kind="tip">
+  For more details, visit the [full privacy policy](/privacy-policy) or contact support.
+</Callout>

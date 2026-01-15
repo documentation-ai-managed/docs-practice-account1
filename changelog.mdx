@@ -1,0 +1,125 @@
+---
+title: Changelog
+description: Version history and recent updates for Practice Account1, highlighting new features, improvements, and changes.
+---
+
+## Recent Updates
+
+Practice Account1 keeps you up to date with regular releases that enhance your experience managing practice accounts. You can review the latest changes below, grouped by version. Each release includes new features, improvements, bug fixes, and occasional breaking changes.
+
+<Callout kind="info">
+  Subscribe to our RSS feed or join the Discord community to get notified of new releases automatically.
+</Callout>
+
+<Update label="2024-10-15" description="v1.3.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added support for multi-account dashboards, allowing you to monitor up to 10 practice accounts simultaneously.
+- Introduced Gemini-powered insights that analyze your account activity and suggest optimization strategies based on usage patterns.
+
+## Improvements
+
+- Enhanced privacy controls: You now have granular options to manage cookie usage and data personalization directly from the settings panel.
+- Optimized loading times for account summaries by 40%, ensuring `<100ms` response times even with large datasets.
+
+## Bug Fixes
+
+- Fixed an issue where personalized ads failed to load in certain regions due to cookie consent mismatches.
+- Resolved synchronization errors between user data and Gemini recommendations.
+
+</Update>
+
+<Update label="2024-09-25" description="v1.2.0" tags={["bugfix", "security"]}>
+
+## New Features
+
+- New export functionality: Download your practice account data as CSV or JSON for external analysis.
+
+## Improvements
+
+- Updated Gemini integration to use the latest API version for better content personalization.
+
+## Bug Fixes
+
+- Patched a security vulnerability in data handling that could expose user privacy settings (CVE-2024-XXXX).
+- Corrected display issues with non-personalized content on mobile devices.
+
+<Expandable title="Migration Guide" default-open="false">
+
+To upgrade, follow these steps:
+
+<Steps>
+  <Step title="Backup Data" icon="database">
+    Export your current settings:
+````bash
+practice-account1 export --format=json > backup.json
+````
+  </Step>
+  <Step title="Update CLI" icon="download">
+    Run the update command:
+````bash
+npm update practice-account1@latest
+````
+  </Step>
+  <Step title="Verify" icon="check-circle">
+    Check version:
+````bash
+practice-account1 --version
+````
+Should show `v1.2.0` or higher.
+  </Step>
+</Steps>
+
+</Expandable>
+
+</Update>
+
+<Update label="2024-08-05" description="v1.1.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Initial Gemini integration for tailored account experiences using cookies and user data.
+- Privacy management dashboard to control personalized content and ads.
+
+## Breaking Changes
+
+- Removed legacy auth endpoints; migrate to the new `{API_KEY}` based system.
+
+## Bug Fixes
+
+- Fixed initial setup crashes on older browsers.
+
+</Update>
+
+## Upcoming Changes
+
+Stay tuned for these previews in the next release:
+
+<Columns cols={2}>
+  <Card title="Advanced Analytics" icon="bar-chart-3" href="#analytics">
+    Real-time Gemini insights with predictive modeling.
+  </Card>
+  <Card title="Team Collaboration" icon="users" href="#collaboration">
+    Share practice accounts with team members securely.
+  </Card>
+</Columns>
+
+## Checking Your Version
+
+Use the CLI to verify your installed version:
+
+<CodeGroup tabs="CLI,Dashboard">
+````bash
+practice-account1 --version
+````
+````javascript
+// In your app
+import { getVersion } from 'practice-account1';
+console.log(getVersion()); // e.g., "v1.3.0"
+````
+</CodeGroup>
+
+<Callout kind="tip">
+  Always test updates in a staging environment before applying to production practice accounts.
+</Callout>

@@ -1,0 +1,121 @@
+---
+title: Core Features of Practice Account1
+description: Explore the main capabilities of Practice Account1, including non-personalized and personalized content delivery, ad tailoring, and privacy controls.
+---
+
+## Overview
+
+Practice Account1 delivers a tailored user experience using cookies and data collection. You receive non-personalized content by default, with options for personalized ads and recommendations. Manage your privacy settings to control data usage at any time. Key capabilities include content adaptation, ad optimization, and granular privacy controls.
+
+## Key Features
+
+Discover the core capabilities through these highlighted features.
+
+<Columns cols={3}>
+  <Card title="Personalized Content" icon="user" href="#personalized-content">
+    Receive recommendations based on your browsing history and preferences.
+  </Card>
+  <Card title="Ad Tailoring" icon="target" href="#ad-tailoring">
+    See relevant ads powered by your data, improving engagement.
+  </Card>
+  <Card title="Privacy Controls" icon="shield" href="#privacy-controls">
+    Adjust settings to limit data usage and opt out of personalization.
+  </Card>
+</Columns>
+
+## Personalized vs Non-Personalized Experiences
+
+Choose between experiences based on your privacy needs.
+
+<Tabs>
+  <Tab title="Personalized" icon="star">
+    Practice Account1 uses your data to deliver customized content and ads. Enable this for higher relevance.
+
+    ```javascript
+    // Enable personalized mode via SDK
+    import { PracticeAccount1 } from '@practice-account1/sdk';
+
+    const client = new PracticeAccount1({ apiKey: 'YOUR_API_KEY' });
+    await client.setPreference('personalization', true);
+    ```
+
+    <Callout kind="tip">
+      Personalized mode improves click-through rates by up to 30%.
+    </Callout>
+  </Tab>
+  <Tab title="Non-Personalized" icon="eye-off">
+    Content and ads serve without user-specific data, respecting maximum privacy.
+
+    ```javascript
+    // Opt for non-personalized experience
+    import { PracticeAccount1 } from '@practice-account1/sdk';
+
+    const client = new PracticeAccount1({ apiKey: 'YOUR_API_KEY' });
+    await client.setPreference('personalization', false);
+    ```
+
+    Benefits include faster load times and broader content variety.
+  </Tab>
+</Tabs>
+
+## Data Collection Methods
+
+Practice Account1 collects data responsibly through cookies and events.
+
+<Expandable title="Common Data Types" default-open="true">
+  - **Cookies**: Store preferences like `{personalization: true}`.
+  - **Browser Events**: Track views and clicks anonymously.
+  - **User Inputs**: Optional profile data for better tailoring.
+</Expandable>
+
+```mermaid
+graph TD
+    A[User Visits Site] --> B[Set Cookies]
+    B --> C[Track Events]
+    C --> D{Personalization Enabled?}
+    D -- Yes --> E[Fetch User Data]
+    D -- No --> F[Serve Generic Content]
+    E --> G[Personalized Response]
+    F --> G
+```
+
+## Managing Privacy Settings
+
+Follow these steps to control your data.
+
+<Steps>
+  <Step title="Access Settings" icon="settings">
+    Navigate to your account dashboard at `https://dashboard.example.com/settings`.
+  </Step>
+  <Step title="Review Data Usage" icon="eye">
+    View collected data types and toggle options.
+  </Step>
+  <Step title="Opt Out" icon="x">
+    Disable personalization:
+
+    ```javascript
+    // API call to update preferences
+    fetch('https://api.example.com/v1/preferences', {
+      method: 'PATCH',
+      headers: { 'Authorization': 'Bearer YOUR_TOKEN' },
+      body: JSON.stringify({ personalization: false })
+    });
+    ```
+  </Step>
+  <Step title="Verify Changes" icon="check-circle">
+    Test content delivery to confirm non-personalized mode.
+  </Step>
+</Steps>
+
+## Use Cases
+
+| User Type       | Recommended Mode          | Benefits                          |
+|-----------------|---------------------------|-----------------------------------|
+| Privacy-Focused| Non-Personalized         | Minimal data sharing, fast loads |
+| Marketers      | Personalized             | Higher engagement, targeted ads  |
+| Casual Browsers| Hybrid (toggleable)      | Balanced experience              |
+| Enterprise     | Configurable via API     | Compliance with regulations      |
+
+<Callout kind="info">
+  Start with non-personalized mode and enable personalization as needed. Link to [quickstart](/quickstart) for integration details.
+</Callout>

@@ -1,0 +1,130 @@
+---
+title: Getting Started with Practice Account1
+description: Step-by-step guide to set up your account and take your first steps in managing data usage and privacy preferences.
+---
+
+## Prerequisites
+
+Before you begin, ensure you have:
+
+<Callout kind="info">
+- A valid email address for account verification
+- A modern web browser like Chrome, Firefox, or Safari
+- Access to your email inbox for verification links
+</Callout>
+
+Practice Account1 helps you manage cookies and user data preferences for Gemini services provided by Google.
+
+## Create Your Account
+
+Follow these steps to sign up for your Practice Account1.
+
+<Steps>
+  <Step title="Visit the Sign-Up Page" icon="external-link">
+    Navigate to the [Practice Account1 sign-up page](https://dashboard.example.com/signup).
+  </Step>
+  <Step title="Enter Your Details">
+    Provide your email address and create a strong password. Click **Create Account**.
+  </Step>
+  <Step title="Check Your Email">
+    Open your inbox and click the verification link sent from `no-reply@practiceaccount1.com`.
+  </Step>
+</Steps>
+
+## Initial Setup and Verification
+
+After verification, complete the initial setup.
+
+<Steps>
+  <Step title="Log In" icon="log-in">
+    Return to [dashboard.example.com](https://dashboard.example.com) and sign in with your credentials.
+  </Step>
+  <Step title="Set Privacy Preferences">
+    Review and select your data usage options:
+    
+    - Non-personalized content
+    - Personalized ads
+    - Cookie management settings
+  </Step>
+  <Step title="Save Changes" icon="check-circle">
+    Click **Save Preferences** to apply your settings.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Enable two-factor authentication during setup for added security. Visit the security tab in your profile.
+</Callout>
+
+## Access the Dashboard
+
+Your dashboard provides an overview of data usage. Access it directly at [https://dashboard.example.com](https://dashboard.example.com).
+
+To fetch dashboard data programmatically, use the following API call:
+
+<CodeGroup tabs="JavaScript,Python,cURL">
+  ```javascript
+  const response = await fetch('https://api.example.com/v1/dashboard', {
+    headers: {
+      'Authorization': `Bearer ${YOUR_API_KEY}`,
+      'Content-Type': 'application/json'
+    }
+  });
+  const data = await response.json();
+  console.log(data.usage);
+  ```
+  ```python
+  import requests
+
+  headers = {
+      'Authorization': f'Bearer {YOUR_API_KEY}',
+      'Content-Type': 'application/json'
+  }
+  response = requests.get('https://api.example.com/v1/dashboard', headers=headers)
+  data = response.json()
+  print(data['usage'])
+  ```
+  ```bash
+  curl -X GET https://api.example.com/v1/dashboard \
+    -H "Authorization: Bearer YOUR_API_KEY" \
+    -H "Content-Type: application/json"
+  ```
+</CodeGroup>
+
+## Basic Data Usage Overview
+
+Review your data usage metrics on the dashboard:
+
+| Metric          | Description                          | Example Value |
+|-----------------|--------------------------------------|---------------|
+| Cookies Set     | Number of cookies managed            | `>500`       |
+| Personalization | Personalized content views           | `75%`        |
+| Privacy Score   | Overall privacy configuration health | `A-`         |
+
+<Expandable title="Advanced Metrics" default-open="false">
+  Dive deeper into metrics like ad impressions (`{adImpressions}`) and data retention periods.
+</Expandable>
+
+## Next Steps
+
+Explore more features:
+
+<Columns cols={3}>
+  <Card title="Manage Privacy" icon="shield" href="/authentication">
+    Configure advanced privacy settings and API keys.
+  </Card>
+  <Card title="Data Reports" icon="bar-chart" href="/introduction">
+    Generate custom reports on your Gemini data usage.
+  </Card>
+  <Card title="API Reference" icon="code" href="/changelog">
+    Integrate with our API for automated management.
+  </Card>
+</Columns>
+
+<Tabs>
+  <Tab title="Web Dashboard" icon="globe">
+    Use the full-featured web interface for complete control.
+  </Tab>
+  <Tab title="Mobile App" icon="smartphone">
+    Download the Practice Account1 app from your app store for on-the-go management.
+  </Tab>
+</Tabs>
